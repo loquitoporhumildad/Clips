@@ -1,0 +1,21 @@
+name: Voz Apetini (una vez)
+# Solo corre en la rama voz-apetini. No toca main ni el pipeline de clips.
+on:
+  push:
+    branches: [voz-apetini]
+jobs:
+  voz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q edge-tts==7.*
+      - run: python apetini/voz_apetini.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz-apetini
+          path: out/apetini/*.mp3
+          retention-days: 3
