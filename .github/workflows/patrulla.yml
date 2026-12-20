@@ -7,8 +7,9 @@ name: Patrulla de directos
 # Repo público: los minutos de Actions no cuentan contra el límite mensual.
 
 on:
-  schedule:
-    - cron: '17 */2 * * *'
+  # Horario apagado (dic 2026): la base de Supabase de Clips ya no existe. Vuelve a ponerlo cuando haya base nueva:
+  # schedule:
+  #   - cron: '17 */2 * * *'
   workflow_dispatch:
     inputs:
       simular:

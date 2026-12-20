@@ -2,8 +2,9 @@ name: Indexar medios
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 1 * * *'   # 8:15 p. m. Panamá, antes de la sesión nocturna de las 8:40
+  # Horario apagado (dic 2026): la base de Supabase de Clips ya no existe. Vuelve a ponerlo cuando haya base nueva:
+  # schedule:
+  #   - cron: '15 1 * * *'   # 8:15 p. m. Panamá, antes de la sesión nocturna de las 8:40
 
 permissions:
   contents: write
